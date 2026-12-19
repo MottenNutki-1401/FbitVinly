@@ -1,0 +1,31 @@
+<main class="login-scene">
+  <section class="welcome-side" aria-label="Welcome">
+    @if (message()) {
+      <div class="speech-bubble" [class.success-bubble]="messageType() === 'success'" aria-live="polite">
+        {{ message() }}
+      </div>
+    }
+    <img class="avatar" src="images/avatar.jpe" alt="Your little celestial guide" />
+  </section>
+
+  <section class="card-side" aria-label="Sign in">
+    <div class="card-artwork">
+      <img class="moth-card" src="images/MothCard.svg" alt="Celestial moth card" />
+      <form class="login-form" (ngSubmit)="submit()">
+        <label class="visually-hidden" for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          aria-label="Password"
+          [ngModel]="password()"
+          (ngModelChange)="onPasswordInput($event)"
+          required
+        />
+        <button type="submit">Enter</button>
+        <p class="card-caption">If you click "Enter" ur...Gay</p>
+      </form>
+    </div>
+  </section>
+</main>
